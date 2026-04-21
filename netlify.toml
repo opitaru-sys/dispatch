@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Proxy LOC JSON API — avoids CORS in production
+[[redirects]]
+  from = "/api/loc/*"
+  to = "https://www.loc.gov/:splat"
+  status = 200
+  force = true
+
+# Proxy LOC tile / word-coordinates service — CORS not open on tile.loc.gov
+[[redirects]]
+  from = "/api/loc-img/*"
+  to = "https://tile.loc.gov/:splat"
+  status = 200
+  force = true
+
+# SPA fallback — all unmatched routes serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
