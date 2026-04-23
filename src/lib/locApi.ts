@@ -14,7 +14,7 @@ export type DispatchItem = {
 function buildApiUrl(state: string, dateOrYear: string): string {
   const stateSlug = state.toLowerCase();
   // /api/loc → https://www.loc.gov  (Vite proxy in dev, Vercel rewrite in prod)
-  return `/api/loc/collections/chronicling-america/?dates=${dateOrYear}&fa=location:${encodeURIComponent(stateSlug)}&dl=page&fo=json`;
+  return `/api/loc/collections/chronicling-america/?dates=${dateOrYear}&fa=location_state:${encodeURIComponent(stateSlug)}&dl=page&fo=json`;
 }
 
 /**
